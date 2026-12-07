@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-12-07
+
+### Added
+- `Navigator.onRetainedSourceCovered()` and `Navigator.onRetainedSourceReturnStarted()` so a `KeepPreviousFragmentVisible` destination can signal its overlay transition boundaries.
+
+### Fixed
+- Retained background fragments now keep the pre-retention lifecycle contract: the retained source is still kept attached during the overlay animation, but it is hidden/detached (with `onHiddenChanged`/lifecycle dispatched as before) when the destination signals that its overlay covers it, and shown/attached again when the return transition starts.
+
 ## [0.14.1] - 2026-11-23
 
 ### Added

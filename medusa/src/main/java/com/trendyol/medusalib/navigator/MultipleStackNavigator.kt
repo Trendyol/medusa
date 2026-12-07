@@ -58,6 +58,14 @@ open class MultipleStackNavigator(
         start(fragment, fragmentGroupName, transitionAnimationType)
     }
 
+    override fun onRetainedSourceCovered() {
+        fragmentManagerController.coverRetainedSource(getCurrentFragmentTag())
+    }
+
+    override fun onRetainedSourceReturnStarted() {
+        fragmentManagerController.startRetainedSourceReturn(getCurrentFragmentTag())
+    }
+
     override fun start(fragment: Fragment, transitionAnimation: TransitionAnimationType) {
         start(fragment, DEFAULT_GROUP_NAME, transitionAnimation)
     }

@@ -300,6 +300,26 @@ interface Navigator {
     }
 
     /**
+     * Called by a [KeepPreviousFragmentVisible] destination once its overlay transition
+     * fully covers the retained previous fragment.
+     *
+     * Medusa then finishes disabling the retained source with the source's configured
+     * transaction type, exactly as it would have done at navigation time without retention:
+     * `hide()` for [NavigatorTransaction.SHOW_HIDE] sources and `detach()` for
+     * [NavigatorTransaction.ATTACH_DETACH] sources.
+     */
+    fun onRetainedSourceCovered()
+
+    /**
+     * Called by a [KeepPreviousFragmentVisible] destination when its return transition
+     * starts and the retained previous fragment must be visible again.
+     *
+     * Medusa re-enables the retained source (`show()` or `attach()`), matching what a normal
+     * navigation back would have done.
+     */
+    fun onRetainedSourceReturnStarted()
+
+    /**
      * When implemented by a fragment being started, Medusa can leave the previous
      * fragment attached/shown so an overlay transition can run over it.
      */

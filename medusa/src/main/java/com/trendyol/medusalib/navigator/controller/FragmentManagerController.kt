@@ -37,6 +37,7 @@ internal class FragmentManagerController(
 
     private val retainedViewLayouts = mutableMapOf<String, RetainedViewLayout>()
     private val retainedSources = mutableMapOf<String, String>()
+    private val restoredRetainedSources = mutableSetOf<String>()
 
     fun enableFragment(fragmentTag: String) {
         val navigatorTransaction = getFragmentNavigatorTransaction(fragmentTag)
@@ -61,8 +62,12 @@ internal class FragmentManagerController(
     }
 
     fun removeFragment(fragmentTag: String) {
-        retainedSources.remove(fragmentTag)
+        retainedSources.remove(fragmentTag)?.let { sourceTag ->
+            // The destination is being popped; its source is enabled by the upper-fragment show.
+            restoredRetainedSources.remove(sourceTag)
+        }
         retainedSources.entries.removeAll { it.value == fragmentTag }
+        restoredRetainedSources.remove(fragmentTag)
         restoreRetainedViewLayout(fragmentTag)
         checkAndCreateTransaction()
 
@@ -85,6 +90,7 @@ internal class FragmentManagerController(
         for (fragmentTag in fragmentTagList) {
             releaseRetainedSource(fragmentTag)
             retainedSources.entries.removeAll { it.value == fragmentTag }
+            restoredRetainedSources.remove(fragmentTag)
             restoreRetainedViewLayout(fragmentTag)
             getFragment(fragmentTag)?.let { currentTransaction?.remove(it) }
         }
@@ -153,7 +159,12 @@ internal class FragmentManagerController(
                 retainedSources[transitionOwner.fragmentTag] = disableFragmentTag
                 retainViewLayout(disableFragmentTag, fragment)
                 (fragment as? Navigator.OnRetainedAsBackgroundListener)?.onRetainedAsBackground(true)
-                currentTransaction?.setMaxLifecycle(fragment, Lifecycle.State.STARTED)
+                val sourceTransactionType = getFragmentNavigatorTransaction(disableFragmentTag).transactionType
+                // A normal detach moves the source to CREATED; pause it during the overlay so the
+                // lifecycle sequence matches. SHOW_HIDE sources stay RESUMED while hidden, as before.
+                if (sourceTransactionType == TransactionType.ATTACH_DETACH) {
+                    currentTransaction?.setMaxLifecycle(fragment, Lifecycle.State.STARTED)
+                }
             }
         } else {
             restoreRetainedViewLayout(disableFragmentTag)
@@ -169,6 +180,40 @@ internal class FragmentManagerController(
         }
 
         commitAllowingStateLoss()
+    }
+
+    fun coverRetainedSource(ownerTag: String) {
+        val sourceTag = retainedSources[ownerTag] ?: return
+        val fragment = getFragment(sourceTag) ?: return
+        if (restoredRetainedSources.remove(sourceTag)) {
+            // The source was only made visible for a return morph that got cancelled.
+            if (getFragmentNavigatorTransaction(sourceTag).transactionType == TransactionType.SHOW_HIDE) {
+                fragment.view?.visibility = View.GONE
+            }
+            return
+        }
+        when (getFragmentNavigatorTransaction(sourceTag).transactionType) {
+            // Hide like a normal navigation did, keeping onHiddenChanged/callback parity.
+            TransactionType.SHOW_HIDE -> {
+                checkAndCreateTransaction()
+                currentTransaction?.hide(fragment)
+                commitAllowingStateLoss()
+            }
+            // A detached source loses the view its return morph anchors to, so it stays attached
+            // (paused) until the destination is popped.
+            TransactionType.ATTACH_DETACH -> Unit
+        }
+    }
+
+    fun startRetainedSourceReturn(ownerTag: String) {
+        val sourceTag = retainedSources[ownerTag] ?: return
+        val fragment = getFragment(sourceTag) ?: return
+        restoredRetainedSources.add(sourceTag)
+        if (getFragmentNavigatorTransaction(sourceTag).transactionType == TransactionType.SHOW_HIDE) {
+            // Draw the source under the return morph without dispatching onHiddenChanged yet.
+            // The real show() happens when the destination is popped, matching non-retained timing.
+            fragment.view?.visibility = View.VISIBLE
+        }
     }
 
     private fun restoreRetainedFragmentState(fragmentTag: String) {
@@ -196,8 +241,19 @@ internal class FragmentManagerController(
         val sourceTag = retainedSources.remove(ownerTag) ?: return
         releaseRetainedSource(sourceTag)
         restoreRetainedViewLayout(sourceTag)
+        val transactionType = getFragmentNavigatorTransaction(sourceTag).transactionType
+        if (restoredRetainedSources.remove(sourceTag)) {
+            // The return morph already revealed the source; this is the real enable, at pop time.
+            checkAndCreateTransaction()
+            when (transactionType) {
+                TransactionType.SHOW_HIDE -> currentTransaction?.show(getFragment(sourceTag))
+                TransactionType.ATTACH_DETACH -> getFragment(sourceTag)?.let { currentTransaction?.attach(it) }
+            }
+            commitAllowingStateLoss()
+            return
+        }
         checkAndCreateTransaction()
-        when (getFragmentNavigatorTransaction(sourceTag).transactionType) {
+        when (transactionType) {
             TransactionType.SHOW_HIDE -> currentTransaction?.hide(getFragment(sourceTag))
             TransactionType.ATTACH_DETACH -> currentTransaction?.detach(getFragment(sourceTag))
         }
@@ -247,6 +303,7 @@ internal class FragmentManagerController(
     fun findFragmentByTagAndRemove(fragmentTag: String) {
         releaseRetainedSource(fragmentTag)
         retainedSources.entries.removeAll { it.value == fragmentTag }
+        restoredRetainedSources.remove(fragmentTag)
         restoreRetainedViewLayout(fragmentTag)
         checkAndCreateTransaction()
 
