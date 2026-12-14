@@ -7,12 +7,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 android {
     namespace = "com.trendyol.medusa"
-    compileSdk = 34
+    compileSdk = 36
 
 
     defaultConfig {
         applicationId = "com.trendyol.medusa"
         minSdk = 21
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

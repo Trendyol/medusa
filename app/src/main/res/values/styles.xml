@@ -8,4 +8,11 @@
         <item name="colorAccent">@color/colorAccent</item>
     </style>
 
+    <style name="PlaygroundTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/pg_accent</item>
+        <item name="colorPrimaryDark">@color/pg_surface</item>
+        <item name="colorAccent">@color/pg_accent</item>
+        <item name="android:windowBackground">@color/pg_canvas</item>
+    </style>
+
 </resources>

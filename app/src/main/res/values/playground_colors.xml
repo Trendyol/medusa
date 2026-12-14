@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pg_canvas">#F2F2F7</color>
+    <color name="pg_surface">#FFFFFF</color>
+    <color name="pg_surface_secondary">#F8F8FA</color>
+    <color name="pg_segmented_bg">#1F767680</color>
+    <color name="pg_separator">#1F3C3C43</color>
+    <color name="pg_separator_strong">#383C3C43</color>
+
+    <color name="pg_label">#1C1C1E</color>
+    <color name="pg_label_secondary">#636366</color>
+    <color name="pg_label_tertiary">#8E8E93</color>
+
+    <color name="pg_accent">#F27A1A</color>
+    <color name="pg_accent_border">#47F27A1A</color>
+
+    <color name="pg_green">#1E7E34</color>
+    <color name="pg_green_border">#8C28A745</color>
+    <color name="pg_green_tint">#1F28A745</color>
+
+    <color name="pg_purple">#5B21B6</color>
+    <color name="pg_purple_border">#597C3AED</color>
+    <color name="pg_purple_tint">#1A7C3AED</color>
+
+    <color name="pg_blue">#005ECB</color>
+    <color name="pg_blue_accent">#007AFF</color>
+    <color name="pg_blue_border">#8C007AFF</color>
+    <color name="pg_blue_tint">#17007AFF</color>
+
+    <color name="pg_amber">#92400E</color>
+    <color name="pg_amber_border">#73D97706</color>
+    <color name="pg_amber_tint">#1FD97706</color>
+
+    <color name="pg_teal">#0E7490</color>
+    <color name="pg_teal_tint">#1C0891B2</color>
+
+    <color name="pg_red">#D92D20</color>
+    <color name="pg_red_tint">#1AFF3B30</color>
+
+    <color name="pg_group_a">#F97316</color>
+    <color name="pg_group_a_text">#C2410C</color>
+    <color name="pg_group_a_tint">#24F97316</color>
+
+    <color name="pg_group_b">#9333EA</color>
+    <color name="pg_group_b_text">#7E22CE</color>
+    <color name="pg_group_b_tint">#219333EA</color>
+</resources>

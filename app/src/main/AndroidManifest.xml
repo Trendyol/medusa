@@ -11,8 +11,8 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning">
         <activity
-            android:name=".MainActivity"
-            android:label="@string/app_name"
+            android:name=".playground.MedusaPlaygroundActivity"
+            android:theme="@style/PlaygroundTheme"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -20,6 +20,9 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"/>
         <activity android:name=".MainActivity2"
                   android:label="@string/app_name_java"/>
     </application>
