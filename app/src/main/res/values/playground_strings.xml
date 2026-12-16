@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pg_mode_detach">Detach</string>
+    <string name="pg_mode_hide">Hide</string>
+
+    <string name="pg_back">‹ Back</string>
+    <string name="pg_activity_badge">Activity #%1$d</string>
+    <string name="pg_crumb">%1$s · Depth %2$d</string>
+    <string name="pg_back_order">Back: %1$s</string>
+    <string name="pg_id_format">#%1$d</string>
+    <string name="pg_title_with_id">%1$s #%2$d</string>
+    <string name="pg_emoji_title">%1$s %2$s</string>
+    <string name="pg_ladder_row">%1$s %2$s%3$s</string>
+    <string name="pg_timeline_meta">#%1$d · %2$s</string>
+    <string name="pg_timeline_pill">%1$s  ·  %2$s</string>
+
+    <string name="pg_tab_home">Home</string>
+    <string name="pg_tab_explore">Explore</string>
+    <string name="pg_tab_cart">Cart</string>
+
+    <string name="pg_root_screen">Root Screen</string>
+    <string name="pg_pushed_page">Pushed Page</string>
+    <string name="pg_overlay_layer">Transparent Overlay Layer</string>
+    <string name="pg_group_badge">Group %1$s</string>
+    <string name="pg_view_count">👁️ View #%1$d</string>
+
+    <string name="pg_state_resumed">● Live · RESUMED</string>
+    <string name="pg_state_started">● Retained · STARTED</string>
+    <string name="pg_state_retained_resumed">● Retained · RESUMED</string>
+
+    <string name="pg_stacks_header">Medusa Stacks · Tap any card for Lifecycle</string>
+    <string name="pg_empty_col">Empty</string>
+
+    <string name="pg_backstage_title">BACKSTAGE</string>
+    <string name="pg_backstage_empty">Empty</string>
+    <string name="pg_backstage_ready">Ready</string>
+
+    <string name="pg_mode_banner_detach">🔵 Detach frees inactive Views (onDestroyView) — View # rises on return</string>
+    <string name="pg_mode_banner_hide">🟣 Hide keeps inactive Views in RAM — View # stays 1 on return</string>
+
+    <string name="pg_action_open_next">＋ Open Next Page</string>
+
+    <string name="pg_action_preload">⚡ Preload Off-Stage</string>
+    <string name="pg_action_reveal_id" tools:ignore="PluralsCandidate">🎬 Reveal #%1$d Instantly</string>
+    <string name="pg_action_open_without_preload">🛟 Without Preload</string>
+
+    <string name="pg_action_open_overlay">🪟 Open Overlay</string>
+    <string name="pg_action_cover_screen">⬛ Cover Screen</string>
+    <string name="pg_action_begin_return">👇 Begin Return</string>
+    <string name="pg_action_finish_return">✓ Finish</string>
+    <string name="pg_action_cancel_return">✕ Cancel</string>
+
+    <string name="pg_action_push_a">＋ 💳 Add Group A</string>
+    <string name="pg_action_push_b">＋ 🎟️ Add Group B</string>
+    <string name="pg_action_clear_a">🗑 Clear A (%1$d)</string>
+    <string name="pg_action_clear_all">🧹 Clear A + B (%1$d)</string>
+
+    <string name="pg_action_recreate">🔄 Recreate Activity</string>
+    <string name="pg_action_reset_tab">🧹 Reset Tab</string>
+    <string name="pg_replace_root_label">Replace root on tab reset</string>
+
+    <string name="pg_sheet_scenarios">Choose Scenario</string>
+    <string name="pg_sheet_timeline">Lifecycle Timeline</string>
+    <string name="pg_sheet_classic_title">Classic Kotlin Sample</string>
+    <string name="pg_sheet_classic_desc">Open the minimal original MainActivity integration</string>
+
+    <!-- Toast feedback -->
+    <string name="pg_toast_mode_switched">Mode: %1$s (fresh stacks)</string>
+    <string name="pg_toast_dismiss_overlay_first">Dismiss the overlay first</string>
+    <string name="pg_toast_backstage_already_ready">Backstage already has a ready screen</string>
+    <string name="pg_toast_backstage_ready">Ready backstage!</string>
+    <string name="pg_toast_preload_revealed" tools:ignore="PluralsCandidate">Same #%1$d revealed instantly!</string>
+    <string name="pg_toast_preload_fallback">Backstage empty → opened Fallback</string>
+    <string name="pg_toast_preload_not_found">NotFound — tap Preload first</string>
+    <string name="pg_toast_no_group_cards">No matching group cards in this tab</string>
+    <plurals name="pg_toast_cleared_cards">
+        <item quantity="one">Cleared %1$d grouped card</item>
+        <item quantity="other">Cleared %1$d grouped cards</item>
+    </plurals>
+
+    <!-- Card Lifecycle Inspector -->
+    <string name="pg_explain_resumed">This Fragment is currently on screen, interactive, and in Android\'s RESUMED state.</string>
+    <string name="pg_explain_hidden">SHOW_HIDE mode kept this View alive behind a curtain (onHiddenChanged(true)). Returning won\'t redraw it.</string>
+    <string name="pg_explain_detached">ATTACH_DETACH destroyed this View (onDestroyView) to free memory while keeping the Fragment instance alive in CREATED.</string>
+    <string name="pg_explain_started">Retained behind an overlay. In ATTACH_DETACH Medusa caps it to STARTED; in SHOW_HIDE it stays RESUMED until covered.</string>
+    <string name="pg_explain_preloaded">Preloaded off-stage (add + hide). Its View is already built and ready to show instantaneously.</string>
+    <string name="pg_explain_destroyed">Removed from Medusa\'s stack and destroyed by Android FragmentManager.</string>
+
+    <string name="pg_ladder_attach">Attached to Activity</string>
+    <string name="pg_ladder_create">Instance Created in Memory</string>
+    <string name="pg_ladder_view">View Drawn (%1$d×)</string>
+    <string name="pg_ladder_start">Visible (Paused Behind)</string>
+    <string name="pg_ladder_resume">Active on Screen</string>
+    <string name="pg_ladder_suffix_hidden"> · Hidden</string>
+    <string name="pg_ladder_suffix_backstage"> · Backstage</string>
+    <string name="pg_ladder_suffix_freed"> · View Freed</string>
+</resources>
